@@ -1,30 +1,22 @@
-import React from 'react';
-import { MessageCircle } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useInView } from 'framer-motion';
+import { ECOMMERCE_URLS } from '../config/links';
+import WhatsAppIcon from './WhatsAppIcon';
 
-const WhatsAppButton = () => {
-  const phoneNumber = "918076901732"; // Matched to Footer
+export default function WhatsAppButton({ footerRef }) {
+  const footerVisible = useInView(footerRef);
+  if (footerVisible) return null;
+
   const message = encodeURIComponent("Hello MartBusy! I'm interested in your e-commerce services.");
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
-
   return (
-    <motion.a
-      href={whatsappUrl}
+    <a
+      href={ECOMMERCE_URLS.company.whatsapp + '?text=' + message}
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-      className="fixed bottom-8 right-8 z-[60] w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl text-white group"
+      aria-label="Chat with MartBusy on WhatsApp"
+      title="Chat on WhatsApp"
+      className="whatsapp-button fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] size-12 sm:size-14 grid place-items-center rounded-full bg-[#25d366] text-white ring-2 ring-white shadow-lg shadow-black/20 hover:scale-105 transition-transform focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
     >
-      <div className="absolute -top-12 right-0 bg-white text-black text-xs font-bold py-2 px-4 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">
-        Chat with us!
-        <div className="absolute -bottom-1 right-6 w-2 h-2 bg-white rotate-45" />
-      </div>
-      <MessageCircle className="w-8 h-8" />
-    </motion.a>
+      <WhatsAppIcon className="size-7 sm:size-8" />
+    </a>
   );
-};
-
-export default WhatsAppButton;
+}

@@ -1,5 +1,48 @@
 import React, { useEffect, useRef } from 'react';
 
+class Particle {
+  constructor(canvas) {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 1;
+    this.vx = (Math.random() - 0.5) * 1.5;
+    this.vy = (Math.random() - 0.5) * 1.5;
+  }
+
+  draw(ctx) {
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.5)';
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  update(canvas, mouse) {
+    this.x += this.vx;
+    this.y += this.vy;
+
+    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+    if (mouse.x !== null) {
+      let dx = mouse.x - this.x;
+      let dy = mouse.y - this.y;
+      let distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance > 0 && distance < mouse.radius) {
+        const force = (mouse.radius - distance) / mouse.radius;
+        const directionX = dx / distance;
+        const directionY = dy / distance;
+        const moveX = directionX * force * 4;
+        const moveY = directionY * force * 4;
+
+        this.x -= moveX;
+        this.y -= moveY;
+      }
+    }
+  }
+}
+
 const ParticleBackground = () => {
   const canvasRef = useRef(null);
 
@@ -21,58 +64,16 @@ const ParticleBackground = () => {
     window.addEventListener('resize', resize);
     resize();
 
-    window.addEventListener('mousemove', (e) => {
+    const handleMouseMove = (e) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
-    });
-
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 1;
-        this.vx = (Math.random() - 0.5) * 1.5;
-        this.vy = (Math.random() - 0.5) * 1.5;
-      }
-
-      draw() {
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.5)';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      update() {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-
-        if (mouse.x !== null) {
-          let dx = mouse.x - this.x;
-          let dy = mouse.y - this.y;
-          let distance = Math.sqrt(dx * dx + dy * dy);
-          
-          if (distance < mouse.radius) {
-            const force = (mouse.radius - distance) / mouse.radius;
-            const directionX = dx / distance;
-            const directionY = dy / distance;
-            const moveX = directionX * force * 4;
-            const moveY = directionY * force * 4;
-            
-            this.x -= moveX;
-            this.y -= moveY;
-          }
-        }
-      }
-    }
+    };
+    window.addEventListener('mousemove', handleMouseMove);
 
     const init = () => {
       particles = [];
       for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
+        particles.push(new Particle(canvas));
       }
     };
 
@@ -80,8 +81,8 @@ const ParticleBackground = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
       for (let i = 0; i < particles.length; i++) {
-        particles[i].draw();
-        particles[i].update();
+        particles[i].draw(ctx);
+        particles[i].update(canvas, mouse);
         
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -107,6 +108,7 @@ const ParticleBackground = () => {
 
     return () => {
       window.removeEventListener('resize', resize);
+      window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);

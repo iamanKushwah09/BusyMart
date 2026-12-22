@@ -55,7 +55,7 @@ const Testimonials = () => {
                   <p className="text-sm text-slate-500">{t.role}</p>
                 </div>
               </div>
-              <p className="text-slate-600 italic leading-relaxed relative z-10 line-clamp-4">"{t.content}"</p>
+              <p className="text-slate-600 italic leading-relaxed relative z-10 line-clamp-4">&ldquo;{t.content}&rdquo;</p>
             </motion.div>
           ))}
         </div>

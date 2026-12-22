@@ -1,8 +1,5 @@
-import React, { useRef } from 'react';
+import { cloneElement } from 'react';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ShieldCheck, TrendingUp, Zap,
   BarChart3, CheckCircle2,
@@ -14,7 +11,6 @@ import {
 import { cn } from '../lib/utils';
 import Counter from './Counter';
 
-gsap.registerPlugin(ScrollTrigger);
 
 // ─── Why Choose MartBusy ─────────────────────────────────────────────────────
 const whyFeatures = [
@@ -60,23 +56,9 @@ const cmap = {
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 const EcomBusyIntegration = () => {
-  const sectionRef = useRef();
-
-  useGSAP(() => {
-    gsap.to('.blob-rotate', { rotation: 360, duration: 30, repeat: -1, ease: 'linear' });
-  }, { scope: sectionRef });
-
   return (
-    <section id="features" ref={sectionRef} className="relative bg-white overflow-hidden">
-
-      {/* BG BLOBS */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="blob-rotate absolute -top-60 -left-60 w-[700px] h-[700px] bg-emerald-100/25 rounded-full blur-[160px]" />
-        <div className="blob-rotate absolute -bottom-60 -right-60 w-[700px] h-[700px] bg-blue-100/20   rounded-full blur-[160px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-violet-50/20 rounded-full blur-[140px]" />
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10 py-28">
+    <section id="features" className="relative bg-[#ebf2ee] overflow-hidden">
+      <div className="container mx-auto px-6 relative z-10 py-16 md:py-24">
 
         {/* ── 1. WHY 10,000+ BRANDS CHOOSE MARTBUSY ── */}
         <div className="mb-28">
@@ -107,7 +89,7 @@ const EcomBusyIntegration = () => {
                     className="flex items-start gap-4 group"
                   >
                     <div className={cn('w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-sm border transition-all duration-300 group-hover:scale-110 group-hover:rotate-3', f.color)}>
-                      {React.cloneElement(f.icon, { size: 28 })}
+                      {cloneElement(f.icon, { size: 28 })}
                     </div>
                     <div>
                       <h3 className="text-xl font-bold mb-1 text-slate-800 group-hover:text-emerald-600 transition-colors">{f.title}</h3>
@@ -180,7 +162,7 @@ const EcomBusyIntegration = () => {
                 E-commerce sellers <em className="not-italic text-emerald-400">cannot use</em> the Composition Scheme — GST compliance is mandatory from Day 1.
               </h3>
               <p className="text-slate-400 font-medium leading-relaxed text-lg">
-                BUSY is purpose-built for India's regulatory landscape. From TCS reconciliation to multi-state GSTINs, it handles the compliance burden so you can focus on growing your sales.
+                BUSY is purpose-built for India&apos;s regulatory landscape. From TCS reconciliation to multi-state GSTINs, it handles the compliance burden so you can focus on growing your sales.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4">
